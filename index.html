@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Happy Friendly Kokomo</title>
-<meta name="description" content="Ropa y accesorios con ilustraciones de crítica social y humor, hechos bajo pedido.">
+<meta name="description" content="Clothing and accessories with hand-drawn illustrations full of humor and social bite, made to order.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,7 +33,7 @@
     display:inline-flex;align-items:center;gap:8px;
   }
   .brand .ship-flags{font-family:initial;font-size:0.85rem;letter-spacing:1px;}
-  nav{display:flex;align-items:center;gap:26px;}
+  nav{display:flex;align-items:center;gap:26px;flex-wrap:wrap;}
   nav a{color:var(--ink);text-decoration:none;font-size:0.92rem;}
   nav .lang-group{
     display:flex;align-items:center;gap:4px;
@@ -106,6 +106,7 @@
   .art.gallery{cursor:default;}
   .gallery-slide{width:100%;height:100%;object-fit:cover;display:none;}
   .gallery-slide.active{display:block;}
+  .art.contain .gallery-slide{object-fit:contain;padding:10%;}
   .gallery-nav{
     display:none;position:absolute;top:0;left:0;right:0;bottom:0;
     align-items:center;justify-content:space-between;
@@ -131,7 +132,11 @@
   }
   .gallery-dot.active{background:var(--ink);}
   .item h3{font-size:1rem;font-weight:600;margin:0 0 4px;}
-  .item p.desc{font-size:0.85rem;color:var(--grey);margin:0 0 16px;line-height:1.5;min-height:2.6em;}
+  .item p.desc{font-size:0.85rem;color:var(--grey);margin:0 0 10px;line-height:1.5;}
+  .item p.design-line{
+    font-size:0.85rem;color:var(--ink);font-style:italic;
+    margin:0 0 16px;line-height:1.5;min-height:2.6em;
+  }
   .swatches{
     display:flex;justify-content:center;gap:7px;
     margin-bottom:10px;
@@ -150,7 +155,7 @@
   }
   .designs{
     display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
-    margin-bottom:10px;
+    margin-bottom:14px;
     min-height:80px;
   }
   .design-btn{
@@ -164,37 +169,14 @@
   .design-btn.selected{
     box-shadow:0 0 0 2px #fff, 0 0 0 4px var(--ink);
   }
-  .sizes{
-    display:flex;justify-content:center;gap:6px;
-    margin-bottom:12px;
-    flex-wrap:wrap;
-    min-height:30px;
-    align-items:center;
+  .specs{
+    text-align:left;
+    font-size:0.78rem;color:var(--grey);line-height:1.55;
+    margin:0 auto 16px;max-width:300px;
   }
-  .size-btn{
-    font-family:'Inter',sans-serif;
-    font-size:0.72rem;font-weight:600;
-    padding:3px 8px;
-    border:1px solid var(--line);
-    border-radius:4px;
-    background:#fff;
-    cursor:pointer;
-    color:var(--ink);
-  }
-  .size-btn:hover{border-color:var(--ink);}
-  .size-btn.selected{
-    background:var(--ink);color:#fff;border-color:var(--ink);
-  }
-  .select-hint{
-    font-size:0.7rem;color:var(--bite);
-    margin-bottom:8px;
-    min-height:1em;
-  }
-  .buy.disabled{
-    opacity:0.35;
-    pointer-events:none;
-    border-bottom-color:transparent;
-  }
+  .specs p{margin:0 0 3px;}
+  .specs b{color:var(--ink);font-weight:600;}
+  .price-row{display:flex;align-items:center;justify-content:center;gap:14px;}
   .price{font-weight:600;font-size:0.95rem;}
   .buy{
     font-size:0.82rem;font-weight:600;
@@ -204,82 +186,9 @@
     padding-bottom:1px;
   }
   .buy:hover{color:var(--bite);border-color:var(--bite);}
-  .add-cart{
-    font-size:0.72rem;font-weight:600;
-    color:var(--ink);background:#fff;
-    border:1px solid var(--ink);border-radius:5px;
-    padding:4px 9px;cursor:pointer;
-    margin-left:10px;
-    font-family:'Inter',sans-serif;
-  }
-  .add-cart:hover{color:var(--bite);border-color:var(--bite);}
-  .add-cart.disabled{opacity:0.35;pointer-events:none;}
-  .add-cart.added{background:var(--ink);color:#fff;}
-  nav a.cart-toggle{
-    position:relative;cursor:pointer;
-  }
-  .cart-count{
-    display:inline-block;min-width:16px;height:16px;padding:0 3px;
-    background:var(--bite);color:#fff;border-radius:999px;
-    font-size:0.65rem;font-weight:700;line-height:16px;text-align:center;
-    margin-left:5px;
-  }
-  .cart-count.zero{display:none;}
-  .cart-overlay{
-    display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);
-    z-index:40;
-  }
-  .cart-overlay.open{display:block;}
-  .cart-drawer{
-    position:fixed;top:0;right:-360px;width:340px;max-width:90vw;height:100%;
-    background:#fff;box-shadow:-8px 0 24px rgba(0,0,0,0.14);
-    z-index:41;transition:right 0.25s ease;
-    display:flex;flex-direction:column;
-  }
-  .cart-drawer.open{right:0;}
-  .cart-drawer-head{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:20px 20px 14px;border-bottom:1px solid var(--line);
-  }
-  .cart-drawer-head h3{margin:0;font-family:'Permanent Marker',cursive;font-weight:400;font-size:1.15rem;}
-  .cart-close{background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink);line-height:1;padding:0;}
-  .cart-items{flex:1;overflow-y:auto;padding:6px 20px;}
-  .cart-empty{color:var(--grey);font-size:0.85rem;padding:24px 0;text-align:center;}
-  .cart-item{
-    display:flex;gap:10px;align-items:flex-start;
-    padding:14px 0;border-bottom:1px solid var(--line);
-  }
-  .cart-item img{width:52px;height:52px;object-fit:cover;border-radius:4px;background:#fafaf8;flex-shrink:0;}
-  .cart-item-info{flex:1;min-width:0;}
-  .cart-item-info .name{font-size:0.85rem;font-weight:600;}
-  .cart-item-info .variant{font-size:0.75rem;color:var(--grey);margin-top:1px;}
-  .cart-item-info .qty-row{display:flex;align-items:center;gap:8px;margin-top:6px;}
-  .cart-item-info .qty-row button{
-    width:20px;height:20px;border:1px solid var(--line);background:#fff;
-    border-radius:4px;cursor:pointer;font-size:0.85rem;line-height:1;padding:0;
-    font-family:'Inter',sans-serif;
-  }
-  .cart-item-info .qty-row span{font-size:0.8rem;min-width:12px;text-align:center;}
-  .cart-item-price{font-size:0.82rem;font-weight:600;white-space:nowrap;text-align:right;}
-  .cart-item-remove{
-    display:block;background:none;border:none;color:var(--grey);cursor:pointer;font-size:0.72rem;
-    text-decoration:underline;padding:0;margin-top:6px;font-family:'Inter',sans-serif;
-  }
-  .cart-drawer-foot{
-    padding:16px 20px 20px;border-top:1px solid var(--line);
-  }
-  .cart-total-row{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px;font-size:0.95rem;}
-  .cart-checkout{
-    width:100%;padding:12px;background:var(--ink);color:#fff;border:none;border-radius:6px;
-    font-size:0.88rem;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;
-  }
-  .cart-checkout:disabled{opacity:0.4;cursor:default;}
-  .cart-error{color:var(--bite);font-size:0.72rem;margin-top:8px;min-height:1em;}
-  .promo .strip .add-cart{font-size:0.72rem;}
-  .item.exclusive h3:after{
-    content:" · edición única";
-    font-family:'Inter',sans-serif;
-    font-weight:500;font-size:0.7rem;color:var(--bite);
+  .ship-tag{
+    display:block;margin-top:8px;
+    font-size:0.72rem;color:var(--grey);
   }
 
   .promo{
@@ -333,6 +242,10 @@
     font-size:0.8rem;font-weight:600;color:var(--ink);
     text-decoration:none;border-bottom:1.5px solid var(--ink);
   }
+  .promo-note{
+    text-align:center;font-size:0.72rem;color:var(--grey);
+    margin:8px 0 0;line-height:1.5;
+  }
 
   @media(max-width:640px){
     .promo .frame{min-height:200px;}
@@ -344,14 +257,42 @@
   }
   section.story p{font-size:0.95rem;color:var(--grey);line-height:1.7;}
 
+  section.info{
+    max-width:760px;margin:0 auto 56px;padding:0 4px;
+  }
+  section.info h2{
+    font-family:'Permanent Marker',cursive;font-weight:400;
+    font-size:1.3rem;margin:0 0 14px;text-align:center;
+  }
+  section.info p{font-size:0.88rem;color:var(--grey);line-height:1.65;margin:0 0 10px;}
+  section.info p b{color:var(--ink);}
+  section.info a{color:var(--ink);}
+  .table-scroll{overflow-x:auto;margin:0 0 18px;}
+  table.size-table{
+    border-collapse:collapse;margin:0 auto;
+    font-size:0.8rem;color:var(--ink);white-space:nowrap;
+  }
+  table.size-table caption{
+    font-size:0.85rem;font-weight:600;text-align:center;
+    padding:0 0 8px;caption-side:top;
+  }
+  table.size-table th, table.size-table td{
+    border:1px solid var(--line);padding:5px 9px;text-align:center;
+  }
+  table.size-table th{background:#fafaf8;font-weight:600;}
+  .faq-item{border-top:1px solid var(--line);padding:12px 0;}
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-item summary{cursor:pointer;color:var(--ink);font-weight:500;font-size:0.9rem;}
+  .faq-item p{margin-top:8px;}
+
   footer{
     border-top:1px solid var(--line);
     padding:30px 0 50px;
     font-size:0.82rem;color:var(--grey);
   }
   footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;}
-  details summary{cursor:pointer;color:var(--ink);font-weight:500;}
-  details p{max-width:520px;line-height:1.6;margin-top:8px;}
+  footer a{color:var(--ink);text-decoration:none;}
+  footer a:hover{color:var(--bite);}
 
   @media(max-width:640px){
     .item:not(:last-child){border-right:none;}
@@ -363,10 +304,13 @@
 <div class="wrap">
 
   <header>
-    <div class="brand">Happy Friendly Kokomo <span class="ship-flags" title="We ship to the USA">🇺🇸</span></div>
+    <div class="brand">Happy Friendly Kokomo <span class="ship-flags" title="We ship within the USA">🇺🇸</span></div>
     <nav>
       <a href="#shop">Shop</a>
-      <a href="#" class="cart-toggle" id="cartToggle">Cart<span class="cart-count zero" id="cartCount">0</span></a>
+      <a href="#sizes">Size guide</a>
+      <a href="#shipping">Shipping</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
       <span class="lang-group"><span class="lang-current">EN</span><span class="lang-sep">·</span><a class="lang" href="../happyfriendlykokomo-es/">ES</a></span>
     </nav>
   </header>
@@ -378,111 +322,136 @@
     </div>
   </div>
 
-  <div class="promo" data-product="exclusive_edition">
+  <div class="promo" id="edition">
     <div class="frame">
-      <div class="art"><img class="gallery-slide active" src="images/exclusive_edition-corazon.jpg" alt="Exclusive Edition" style="width:100%;height:100%;object-fit:contain;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Foto anterior">‹</button><button type="button" class="gallery-next" aria-label="Foto siguiente">›</button></div><div class="gallery-dots"></div></div>
+      <div class="art" data-fixed-gallery="images/tshirt-blanco-trex" data-alt="Monthly edition"><img class="gallery-slide active" src="images/tshirt-blanco-trex.jpg" alt="Monthly edition" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots"></div></div>
       <div class="copy">
-        <span class="tag">Limited</span>
-        <h3>Exclusive Edition</h3>
-        <p class="desc">Organic cotton.<br>A design that won't repeat.</p>
-        <div class="sizes" style="justify-content:flex-start;margin-top:8px;">
-          <button class="size-btn" data-size="XS">XS</button>
-          <button class="size-btn" data-size="S">S</button>
-          <button class="size-btn" data-size="M">M</button>
-          <button class="size-btn" data-size="L">L</button>
-          <button class="size-btn" data-size="XL">XL</button>
-          <button class="size-btn" data-size="2XL">2XL</button>
-          <button class="size-btn" data-size="3XL">3XL</button>
-        </div>
+        <span class="tag">Monthly edition</span>
+        <h3>This month's design</h3>
+        <p class="desc">Organic cotton.<br>A new design every month, on sale for a few days only.<br>This month's design is announced on Instagram.</p>
       </div>
     </div>
     <div class="strip">
-      <span class="price">$45</span>
-      <a class="buy disabled" href="#">Buy</a><button type="button" class="add-cart disabled">Add to cart</button>
+      <span class="price">$50</span>
+      <a class="buy" href="https://buy.stripe.com/00w14f8cw5gA0DX0TGaMU0n">Buy</a>
+      <span class="ship-tag" style="margin-top:0;">Shipping included · You pick size and color at checkout</span>
     </div>
+    <p class="promo-note">The T-shirt in the photo is an example from a past edition: this month's design is the one announced by @happy_friendly_kokomo on Instagram.</p>
   </div>
 
   <section id="shop" class="grid">
 
-    <article class="item" data-product="tshirt">
-      <div class="art"><img class="gallery-slide active" src="images/tshirt-negro-trex.jpg" alt="T-Shirt" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Foto anterior">‹</button><button type="button" class="gallery-next" aria-label="Foto siguiente">›</button></div><div class="gallery-dots"></div></div>
+    <article class="item" data-viewer data-pattern="images/tshirt-{color}-{design}">
+      <div class="art"><img class="gallery-slide active" src="images/tshirt-negro-trex.jpg" alt="T-Shirt" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots"></div></div>
       <h3>T-Shirt</h3>
-      <p class="desc">Unisex, 100% cotton.</p>
+      <p class="desc">The drawing says what you're only thinking. You just have to wear it.</p>
+      <p class="design-line">A T-Rex with arms too short for hugs. We feel you.</p>
       <div class="swatches">
-        <span data-color="Black" class="swatch" style="background:#171412" title="Black"></span>
-        <span data-color="White" class="swatch" style="background:#fff" title="White"></span>
+        <span data-color="Black" data-slug="negro" data-bg="#171412" class="swatch" style="background:#171412" title="Black"></span>
+        <span data-color="White" data-slug="blanco" data-bg="#ffffff" class="swatch" style="background:#fff" title="White"></span>
+        <span data-color="Soft pink" data-slug="rosapastel" data-bg="#f7d3dd" class="swatch" style="background:#f5c6d3" title="Soft pink"></span>
+        <span data-color="Baby blue" data-slug="azulpastel" data-bg="#c3d9ec" class="swatch" style="background:#a9c9e0" title="Baby blue"></span>
       </div>
-      <div class="designs"><button type="button" class="design-btn" data-design="trex" style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
-      <div class="sizes">
-        <button class="size-btn" data-size="XS">XS</button>
-        <button class="size-btn" data-size="S">S</button>
-        <button class="size-btn" data-size="M">M</button>
-        <button class="size-btn" data-size="L">L</button>
-        <button class="size-btn" data-size="XL">XL</button>
-        <button class="size-btn" data-size="2XL">2XL</button>
-        <button class="size-btn" data-size="3XL">3XL</button>
+      <div class="designs"><button type="button" class="design-btn" data-design="trex" data-line="A T-Rex with arms too short for hugs. We feel you." style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" data-line="The elephant in the room everyone pretends not to see. He sees you." style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" data-line="A unicorn who stopped believing in fairy tales. Still sparkles." style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" data-line="A little pig who knows exactly what you're thinking. Zero judgment. Almost." style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
+      <div class="specs">
+        <p><b>Fabric:</b> 100% combed cotton (Bella+Canvas 3001), unisex fit.</p>
+        <p><b>Print:</b> DTG, printed directly on the garment.</p>
+        <p><b>Colors:</b> black, white, soft pink and baby blue.</p>
+        <p><b>Sizes:</b> XS–3XL (<a href="#sizes" style="color:var(--ink);">size guide</a>).</p>
+        <p><b>Delivery:</b> printed when you order; shipping in 2–5 business days.</p>
+        <p>You choose design, size and color at checkout.</p>
       </div>
-      <div class="select-hint"></div>
       <div class="price-row">
-        <span class="price">$22</span>
-        <a class="buy disabled" href="#">Buy</a><button type="button" class="add-cart disabled">Add to cart</button>
+        <span class="price">$32.95</span>
+        <a class="buy" href="https://buy.stripe.com/4gM14fboIcJ286p31OaMU0j">Buy</a>
       </div>
+      <span class="ship-tag">Shipping included</span>
     </article>
 
-    <article class="item" data-product="hoodie">
-      <div class="art"><img class="gallery-slide active" src="images/hoodie-negro-trex.jpg" alt="Hoodie" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Foto anterior">‹</button><button type="button" class="gallery-next" aria-label="Foto siguiente">›</button></div><div class="gallery-dots"></div></div>
+    <article class="item" data-viewer data-pattern="images/hoodie-{color}-{design}">
+      <div class="art"><img class="gallery-slide active" src="images/hoodie-negro-trex.jpg" alt="Hoodie" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots"></div></div>
       <h3>Hoodie</h3>
-      <p class="desc">Hooded, heavyweight cotton.</p>
+      <p class="desc">For the days when the world talks too much and you'd rather let the drawing answer.</p>
+      <p class="design-line">A T-Rex with arms too short for hugs. We feel you.</p>
       <div class="swatches">
-        <span data-color="Black" class="swatch" style="background:#171412" title="Black"></span>
-        <span data-color="White" class="swatch" style="background:#fff" title="White"></span>
-        <span data-color="Sky Blue" class="swatch" style="background:#a9c9e0" title="Sky Blue"></span>
-        <span data-color="Light Pink" class="swatch" style="background:#f5c6d3" title="Light Pink"></span>
+        <span data-color="Black" data-slug="negro" data-bg="#171412" class="swatch" style="background:#171412" title="Black"></span>
+        <span data-color="White" data-slug="blanco" data-bg="#ffffff" class="swatch" style="background:#fff" title="White"></span>
+        <span data-color="Light blue" data-slug="azulcielo" data-bg="#c3d9ec" class="swatch" style="background:#a9c9e0" title="Light blue"></span>
+        <span data-color="Light pink" data-slug="rosaclarito" data-bg="#f7d3dd" class="swatch" style="background:#f5c6d3" title="Light pink"></span>
       </div>
-      <div class="designs"><button type="button" class="design-btn" data-design="trex" style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
-      <div class="sizes">
-        <button class="size-btn" data-size="S">S</button>
-        <button class="size-btn" data-size="M">M</button>
-        <button class="size-btn" data-size="L">L</button>
-        <button class="size-btn" data-size="XL">XL</button>
-        <button class="size-btn" data-size="2XL">2XL</button>
-        <button class="size-btn" data-size="3XL">3XL</button>
+      <div class="designs"><button type="button" class="design-btn" data-design="trex" data-line="A T-Rex with arms too short for hugs. We feel you." style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" data-line="The elephant in the room everyone pretends not to see. He sees you." style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" data-line="A unicorn who stopped believing in fairy tales. Still sparkles." style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" data-line="A little pig who knows exactly what you're thinking. Zero judgment. Almost." style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
+      <div class="specs">
+        <p><b>Fabric:</b> 50% cotton / 50% polyester (Gildan 18500), with hood and kangaroo pocket.</p>
+        <p><b>Print:</b> DTG, printed directly on the garment.</p>
+        <p><b>Colors:</b> black, white, light pink and light blue.</p>
+        <p><b>Sizes:</b> XS–5XL (<a href="#sizes" style="color:var(--ink);">size guide</a>).</p>
+        <p><b>Delivery:</b> printed when you order; shipping in 2–5 business days.</p>
+        <p>You choose design, size and color at checkout.</p>
       </div>
-      <div class="select-hint"></div>
       <div class="price-row">
-        <span class="price">$40</span>
-        <a class="buy disabled" href="#">Buy</a><button type="button" class="add-cart disabled">Add to cart</button>
+        <span class="price">$54.95</span>
+        <a class="buy" href="https://buy.stripe.com/28E28jakEbEYaex59WaMU0k">Buy</a>
       </div>
+      <span class="ship-tag">Shipping included</span>
     </article>
 
-    <article class="item" data-product="tote_us">
-      <div class="art"><img class="gallery-slide active" src="images/tote_us-negro-trex.jpg" alt="Tote Bag" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Foto anterior">‹</button><button type="button" class="gallery-next" aria-label="Foto siguiente">›</button></div><div class="gallery-dots"></div></div>
+    <article class="item" data-viewer data-pattern="images/tote_us-natural-{design}">
+      <div class="art"><img class="gallery-slide active" src="images/tote_us-natural-trex.jpg" alt="Tote Bag" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots"></div></div>
       <h3>Tote Bag</h3>
-      <p class="desc">Sturdy cotton canvas tote.</p>
-      <div class="swatches">
-        <span data-color="Black" class="swatch" style="background:#171412" title="Black"></span>
-        <span data-color="Natural" class="swatch" style="background:#e8ddc7" title="Natural"></span>
+      <p class="desc">For groceries, books and the occasional uncomfortable truth.</p>
+      <p class="design-line">A T-Rex with arms too short for hugs. We feel you.</p>
+      <div class="designs"><button type="button" class="design-btn" data-design="trex" data-line="A T-Rex with arms too short for hugs. We feel you." style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" data-line="The elephant in the room everyone pretends not to see. He sees you." style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" data-line="A unicorn who stopped believing in fairy tales. Still sparkles." style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" data-line="A little pig who knows exactly what you're thinking. Zero judgment. Almost." style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
+      <div class="specs">
+        <p><b>Fabric:</b> sturdy cotton canvas (Liberty Bags OAD113).</p>
+        <p><b>Print:</b> DTG, printed directly on the fabric.</p>
+        <p><b>Color:</b> natural (the one in the photo).</p>
+        <p><b>Size:</b> one size.</p>
+        <p><b>Delivery:</b> printed when you order; shipping in 4–8 business days.</p>
+        <p>You choose the design at checkout.</p>
       </div>
-      <div class="designs"><button type="button" class="design-btn" data-design="trex" style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
-      <div class="sizes"></div>
-      <div class="select-hint"></div>
       <div class="price-row">
-        <span class="price">$25</span>
-        <a class="buy disabled" href="#">Buy</a><button type="button" class="add-cart disabled">Add to cart</button>
+        <span class="price">$21.95</span>
+        <a class="buy" href="https://buy.stripe.com/7sY5kvdwQ10kcmF59WaMU0l">Buy</a>
       </div>
+      <span class="ship-tag">Shipping included</span>
     </article>
 
-    <article class="item" data-product="mug">
-      <div class="art"><img class="gallery-slide active" src="images/mug-trex.jpg" alt="Mug" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Foto anterior">‹</button><button type="button" class="gallery-next" aria-label="Foto siguiente">›</button></div><div class="gallery-dots"></div></div>
+    <article class="item" data-viewer data-pattern="images/mug-{design}">
+      <div class="art"><img class="gallery-slide active" src="images/mug-trex.jpg" alt="Mug" style="width:100%;height:100%;object-fit:cover;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots"></div></div>
       <h3>Mug</h3>
-      <p class="desc">White ceramic.</p>
-      <div class="designs"><button type="button" class="design-btn" data-design="trex" style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
-      <div class="sizes"></div>
-      <div class="select-hint"></div>
-      <div class="price-row">
-        <span class="price">$17</span>
-        <a class="buy disabled" href="#">Buy</a><button type="button" class="add-cart disabled">Add to cart</button>
+      <p class="desc">Breakfast with someone who finally gets you: the drawing.</p>
+      <p class="design-line">A T-Rex with arms too short for hugs. We feel you.</p>
+      <div class="designs"><button type="button" class="design-btn" data-design="trex" data-line="A T-Rex with arms too short for hugs. We feel you." style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" data-line="The elephant in the room everyone pretends not to see. He sees you." style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" data-line="A unicorn who stopped believing in fairy tales. Still sparkles." style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" data-line="A little pig who knows exactly what you're thinking. Zero judgment. Almost." style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
+      <div class="specs">
+        <p><b>Material:</b> ceramic, 11 oz.</p>
+        <p><b>Print:</b> full color, with the design you choose.</p>
+        <p><b>Delivery:</b> printed when you order; Standard shipping within the US.</p>
+        <p>You choose the design at checkout.</p>
       </div>
+      <div class="price-row">
+        <span class="price">$20.95</span>
+        <a class="buy" href="https://buy.stripe.com/aFabIT3WgcJ2cmF0TGaMU0m">Buy</a>
+      </div>
+      <span class="ship-tag">Shipping included</span>
+    </article>
+
+    <article class="item" data-viewer data-mode="design">
+      <div class="art contain"><img class="gallery-slide active" src="images/diseno-trex.png" alt="Sticker Pack" style="width:100%;height:100%;object-fit:contain;"><div class="gallery-nav"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots"></div></div>
+      <h3>Sticker Pack</h3>
+      <p class="desc">Five little truths to stick wherever they're needed most.</p>
+      <p class="design-line">A T-Rex with arms too short for hugs. We feel you.</p>
+      <div class="designs"><button type="button" class="design-btn" data-design="trex" data-line="A T-Rex with arms too short for hugs. We feel you." style="background-image:url('images/diseno-trex.png')" title="T-Rex"></button><button type="button" class="design-btn" data-design="elefante" data-line="The elephant in the room everyone pretends not to see. He sees you." style="background-image:url('images/diseno-elefante.png')" title="Elephant"></button><button type="button" class="design-btn" data-design="unicornio" data-line="A unicorn who stopped believing in fairy tales. Still sparkles." style="background-image:url('images/diseno-unicornio.png')" title="Unicorn"></button><button type="button" class="design-btn" data-design="cerdo" data-line="A little pig who knows exactly what you're thinking. Zero judgment. Almost." style="background-image:url('images/diseno-cerdo.png')" title="Pig"></button></div>
+      <div class="specs">
+        <p><b>Format:</b> kiss-cut stickers, 3×3 in.</p>
+        <p><b>Pack:</b> 5 stickers of the same design.</p>
+        <p><b>Delivery:</b> printed when you order; shipping in 4–8 business days.</p>
+        <p>You choose the design at checkout.</p>
+      </div>
+      <div class="price-row">
+        <span class="price">$19.95</span>
+        <a class="buy" href="https://buy.stripe.com/cNi9AL3Wg6kEfyRbykaMU0o">Buy</a>
+      </div>
+      <span class="ship-tag">Shipping included</span>
     </article>
 
   </section>
@@ -491,37 +460,108 @@
     <p>We draw what everyone thinks and no one says out loud. Every design comes from a real, unfiltered moment — with humor, without fear, and with a lot of love.</p>
   </section>
 
-  <footer id="envios">
-    <div class="cols">
+  <section class="info" id="sizes">
+    <h2>Size guide</h2>
+    <p>Garment measurements, laid flat: <b>chest width</b> (seam to seam, below the armholes) and <b>body length</b> (from the high point of the shoulder to the hem). Compare them with a garment you already own and love. Sewing can vary by up to ±1 in (2.5 cm).</p>
+
+    <div class="table-scroll">
+      <table class="size-table">
+        <caption>T-Shirt — Bella+Canvas 3001 (in · cm)</caption>
+        <tr><th>Size</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr>
+        <tr><th>Chest</th><td>16.5 · 41.9</td><td>18 · 45.7</td><td>20 · 50.8</td><td>22 · 55.9</td><td>24 · 61.0</td><td>26 · 66.0</td><td>28 · 71.1</td></tr>
+        <tr><th>Length</th><td>27 · 68.6</td><td>28 · 71.1</td><td>29 · 73.7</td><td>30 · 76.2</td><td>31 · 78.7</td><td>32 · 81.3</td><td>33 · 83.8</td></tr>
+      </table>
+    </div>
+
+    <div class="table-scroll">
+      <table class="size-table">
+        <caption>Hoodie — Gildan 18500 (in · cm)</caption>
+        <tr><th>Size</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th><th>4XL</th><th>5XL</th></tr>
+        <tr><th>Chest</th><td>18 · 45.7</td><td>20 · 50.8</td><td>22 · 55.9</td><td>24 · 61.0</td><td>26 · 66.0</td><td>28 · 71.1</td><td>30 · 76.2</td><td>32 · 81.3</td><td>34 · 86.4</td></tr>
+        <tr><th>Length</th><td>26 · 66.0</td><td>27 · 68.6</td><td>28 · 71.1</td><td>29 · 73.7</td><td>30 · 76.2</td><td>31 · 78.7</td><td>32 · 81.3</td><td>33 · 83.8</td><td>34 · 86.4</td></tr>
+      </table>
+    </div>
+
+    <div class="table-scroll">
+      <table class="size-table">
+        <caption>Monthly Edition — AS Colour 5001G (in · cm)</caption>
+        <tr><th>Size</th><th>XS</th><th>S</th><th>M</th><th>L</th><th>XL</th><th>2XL</th><th>3XL</th></tr>
+        <tr><th>Chest</th><td>16.9 · 43</td><td>18.5 · 47</td><td>20.5 · 52</td><td>22.2 · 56.5</td><td>24.0 · 61</td><td>25.2 · 64</td><td>26.8 · 68</td></tr>
+        <tr><th>Length</th><td>26.8 · 68</td><td>28.0 · 71</td><td>29.5 · 75</td><td>30.9 · 78.5</td><td>32.3 · 82</td><td>32.9 · 83.5</td><td>33.5 · 85</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="info" id="shipping">
+    <h2>Shipping</h2>
+    <p><b>Shipping is included in every price</b>: what you see on each product is what you pay, with no surprises at the end.</p>
+    <p>Every piece is printed on demand when you order it, within the US, and shipped to your address. Estimated shipping times (once printed): <b>T-shirt</b> 2–5 business days · <b>hoodie</b> 2–5 · <b>tote</b> 4–8 · <b>mug</b> Standard US shipping · <b>stickers</b> 4–8 · <b>monthly edition</b> 2–5.</p>
+    <p>This store ships within the United States only. In Europe? Head to the Spanish store (<a href="../happyfriendlykokomo-es/">ES</a>): each store serves only its own market.</p>
+  </section>
+
+  <section class="info" id="returns">
+    <h2>Returns</h2>
+    <p>Everything is made <b>to order, just for you</b>. That's why we don't accept returns for the wrong size or a change of mind: check the <a href="#sizes">size guide</a> before paying and you'll get it right the first time.</p>
+    <p>If your item arrives <b>damaged or misprinted</b>, write to us within 30 days with a photo of the problem and we'll <b>replace it or refund you</b>.</p>
+  </section>
+
+  <section class="info" id="faq">
+    <h2>FAQ</h2>
+    <div class="faq-item">
       <details>
-        <summary>Shipping & returns</summary>
-        <p>Estimated delivery 2-6 business days. Everything is made to order. If your item arrives damaged or misprinted, contact us within 30 days with a photo and we'll replace it free. As these are custom items, we do not accept returns for size, color, or change of mind.</p>
+        <summary>How do I buy?</summary>
+        <p>Hit "Buy" on the product you want: you'll go to Stripe's secure checkout page, where you choose design, size and color (depending on the product), enter your address and pay. No accounts, no passwords.</p>
       </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>How long will my order take?</summary>
+        <p>Every piece is printed when you order it, so add a few production days to the shipping time of each product: you'll find both on its card and in the shipping section.</p>
+      </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>Does shipping cost extra?</summary>
+        <p>No: it's included in the price of every product.</p>
+      </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>How do I pay?</summary>
+        <p>By card, through Stripe. Your card details are processed by Stripe: they never pass through Kokomo or get stored on this website.</p>
+      </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>What if it arrives damaged or misprinted?</summary>
+        <p>Write to us within 30 days with a photo at <a href="mailto:edenvalduciel@gmail.com">edenvalduciel@gmail.com</a> or on Instagram and we'll replace it or refund you.</p>
+      </details>
+    </div>
+    <div class="faq-item">
+      <details>
+        <summary>Can I exchange my size?</summary>
+        <p>Since every garment is printed just for you, we don't do size exchanges. The size guide has the real measurements of each garment so you can get it right the first time.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="info" id="contact">
+    <h2>Contact</h2>
+    <p>Questions, trouble with an order, or just want to say hi? Write to us at <a href="mailto:edenvalduciel@gmail.com"><b>edenvalduciel@gmail.com</b></a> or on Instagram: <a href="https://www.instagram.com/happy_friendly_kokomo"><b>@happy_friendly_kokomo</b></a>. We reply within 1–2 business days.</p>
+  </section>
+
+  <footer>
+    <div class="cols">
+      <p>Contact: <a href="mailto:edenvalduciel@gmail.com">edenvalduciel@gmail.com</a> · <a href="https://www.instagram.com/happy_friendly_kokomo">@happy_friendly_kokomo</a></p>
+      <p>Made to order · Secure payment by Stripe</p>
       <p>© Happy Friendly Kokomo</p>
     </div>
   </footer>
 
 </div>
 
-<div class="cart-overlay" id="cartOverlay"></div>
-<div class="cart-drawer" id="cartDrawer">
-  <div class="cart-drawer-head">
-    <h3>Your cart</h3>
-    <button type="button" class="cart-close" id="cartClose">&times;</button>
-  </div>
-  <div class="cart-items" id="cartItems"></div>
-  <div class="cart-drawer-foot">
-    <div class="cart-total-row"><span>Total</span><span id="cartTotal">$0</span></div>
-    <button type="button" class="cart-checkout" id="cartCheckout" disabled>Checkout</button>
-    <p class="cart-error" id="cartError"></p>
-  </div>
-</div>
-
 <script>
 (function(){
-  var WORKER_URL = 'https://kokomo-cart.edenkokomo.workers.dev/create-checkout-session';
-  var RETURN_PATH = '/happyfriendlykokomo-en/';
-  var COLOR_SLUGS = { 'Black': 'negro', 'White': 'blanco', 'Natural': 'natural', 'Sky Blue': 'azulcielo', 'Light Pink': 'rosaclarito' };
   var ANGLE_SUFFIXES = ['', '-b', '-c', '-d'];
 
   function probeImage(url){
@@ -538,10 +578,10 @@
       .then(function(results){ return results.filter(Boolean); });
   }
 
-  // Builds a card's gallery control (arrows + dots). setSlides() can be
-  // called as many times as needed (every time the chosen color or design
-  // changes) and rebuilds the shown photos from scratch, always starting
-  // at the first one.
+  // Galeria de fotos de una tarjeta: setSlides() reconstruye las fotos
+  // mostradas cada vez que cambia el color o el diseno elegido en el visor.
+  // Es solo un visor: la compra se hace en la pagina de pago de Stripe,
+  // donde se eligen diseno, talla y color.
   function setupGallery(art){
     var current = 0;
     var dotsWrap = art.querySelector('.gallery-dots');
@@ -590,113 +630,52 @@
     return { setSlides: setSlides };
   }
 
-  // Single checkout entry point for the whole site: both a card's "Buy"
-  // button and the cart drawer's own button end up here, and both ALWAYS
-  // send the entire cart (never just one isolated item) - so whatever was
-  // already in the cart doesn't vanish just because you buy "directly"
-  // from a different card.
-  function iniciarCheckout(items, onError){
-    return fetch(WORKER_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        items: items.map(function(i){ return { id: i.id, color: i.color, talla: i.talla, diseno: i.diseno, cantidad: i.cantidad }; }),
-        return_path: RETURN_PATH
-      })
-    })
-      .then(function(res){
-        return res.json().then(function(data){ return { ok: res.ok, data: data }; });
-      })
-      .then(function(result){
-        if (result.ok && result.data && result.data.url) {
-          guardarCarrito([]);
-          window.location.href = result.data.url;
-        } else {
-          throw new Error((result.data && result.data.error) || 'Unknown error');
-        }
-      })
-      .catch(function(err){
-        console.error('Error creating payment session:', err);
-        onError('Could not connect to payment. Please try again.');
-      });
-  }
-  document.querySelectorAll('.item, .promo').forEach(function(card){
-    var swatches = card.querySelectorAll('.swatch');
-    var sizes = card.querySelectorAll('.size-btn');
-    var buy = card.querySelector('.buy');
-    if (!buy) return;
-
-    var needsColor = swatches.length > 0;
-    var needsSize = sizes.length > 0;
-    var selectedColor = null, selectedSize = null;
-    var hint = card.querySelector('.select-hint');
-    var productId = card.getAttribute('data-product');
-    var buyLabelOriginal = buy.textContent;
-
-    var addCartBtn = card.querySelector('.add-cart');
-    var addCartLabelOriginal = addCartBtn ? addCartBtn.textContent : '';
-
-    var designs = card.querySelectorAll('.design-btn');
-    var needsDesign = designs.length > 0;
-    var selectedDesign = null;
-    // Photo gallery (1 to 4 per color+design combination). Tries whether
-    // images/{base}.jpg, {base}-b.jpg, {base}-c.jpg, {base}-d.jpg exist and
-    // only shows the ones that respond 200 - so the rest of the angles
-    // (back, on model, in a scene) can be uploaded gradually without
-    // breaking anything or having to touch this code again.
+  // Tarjetas con visor: los swatches y los botones de diseno solo cambian
+  // las fotos (y la frase del diseno). Sin estado de compra.
+  document.querySelectorAll('[data-viewer]').forEach(function(card){
     var artEl = card.querySelector('.art');
-    var gallery = artEl ? setupGallery(artEl) : null;
-    var initialImg = artEl ? artEl.querySelector('.gallery-slide') : null;
-    var objectFit = (initialImg && initialImg.style.objectFit) || 'cover';
-    var initialSrc = initialImg ? initialImg.getAttribute('src') : null;
-    var initialBase = initialSrc ? initialSrc.replace(/\.jpg$/, '') : null;
+    if (!artEl) return;
+    var gallery = setupGallery(artEl);
+    var pattern = card.getAttribute('data-pattern');
+    var mode = card.getAttribute('data-mode') || 'photo';
+    var swatches = card.querySelectorAll('.swatch');
+    var designs = card.querySelectorAll('.design-btn');
+    var lineEl = card.querySelector('.design-line');
+    var titleEl = card.querySelector('h3');
+    var altText = titleEl ? titleEl.textContent.trim() : '';
+    var selectedColor = swatches.length ? swatches[0].getAttribute('data-slug') : null;
+    var selectedDesign = designs.length ? designs[0].getAttribute('data-design') : null;
 
     function updateImagen(){
-      if (!gallery) return;
-      var base;
-      if (needsDesign) {
-        if (!productId) return;
-        var diseno = selectedDesign || (designs[0] && designs[0].getAttribute('data-design'));
-        if (!diseno) return;
-        if (needsColor) {
-          var color = selectedColor || (swatches[0] && swatches[0].getAttribute('data-color'));
-          if (!color) return;
-          var colorSlug = COLOR_SLUGS[color] || color.toLowerCase();
-          base = 'images/' + productId + '-' + colorSlug + '-' + diseno;
-        } else {
-          base = 'images/' + productId + '-' + diseno;
-        }
-      } else if (initialBase) {
-        base = initialBase;
-      } else {
+      if (mode === 'design') {
+        artEl.style.background = '#fafaf8';
+        gallery.setSlides(['images/diseno-' + selectedDesign + '.png'], altText, 'contain');
         return;
       }
-      var altText = (card.querySelector('h3') || {}).textContent || '';
+      var base = pattern.replace('{color}', selectedColor || '').replace('{design}', selectedDesign || '');
       loadGallerySlides(base, ANGLE_SUFFIXES).then(function(urls){
-        if (!urls.length) urls = [base + '.jpg'];
-        gallery.setSlides(urls, altText.trim(), objectFit);
+        if (urls.length) {
+          artEl.style.background = '#fafaf8';
+          gallery.setSlides(urls, altText, 'cover');
+        } else {
+          // Este color aun no tiene foto de producto: mostramos el dibujo
+          // sobre un fondo del color elegido.
+          var bg = '#fafaf8';
+          swatches.forEach(function(sw){
+            if (sw.getAttribute('data-slug') === selectedColor) bg = sw.getAttribute('data-bg') || bg;
+          });
+          artEl.style.background = bg;
+          gallery.setSlides(['images/diseno-' + selectedDesign + '.png'], altText, 'contain');
+        }
       });
-    }
-
-    function checkReady(){
-      var ready = (!needsColor || selectedColor) && (!needsSize || selectedSize) && (!needsDesign || selectedDesign);
-      if (ready) {
-        buy.classList.remove('disabled');
-        if (addCartBtn) addCartBtn.classList.remove('disabled');
-        if (hint) hint.textContent = '';
-      } else {
-        buy.classList.add('disabled');
-        if (addCartBtn) addCartBtn.classList.add('disabled');
-      }
     }
 
     swatches.forEach(function(sw){
       sw.addEventListener('click', function(){
         swatches.forEach(function(s){ s.classList.remove('selected'); });
         sw.classList.add('selected');
-        selectedColor = sw.getAttribute('data-color');
+        selectedColor = sw.getAttribute('data-slug');
         updateImagen();
-        checkReady();
       });
     });
 
@@ -705,244 +684,27 @@
         designs.forEach(function(d){ d.classList.remove('selected'); });
         db.classList.add('selected');
         selectedDesign = db.getAttribute('data-design');
+        if (lineEl) lineEl.textContent = db.getAttribute('data-line') || '';
         updateImagen();
-        checkReady();
       });
     });
 
-    sizes.forEach(function(sz){
-      sz.addEventListener('click', function(){
-        sizes.forEach(function(s){ s.classList.remove('selected'); });
-        sz.classList.add('selected');
-        selectedSize = sz.getAttribute('data-size');
-        checkReady();
-      });
-    });
-
-    // Carrito real: al pulsar Comprar, se manda a Cloudflare (Worker kokomo-cart)
-    // el producto + color + talla ya elegidos en la propia pagina, y el Worker
-    // crea la sesion de Stripe con eso ya metido. Asi no hace falta volver a
-    // elegir nada dentro de Stripe (antes se perdia la seleccion porque el
-    // boton apuntaba a un Payment Link fijo, sin conexion con esta pagina).
-    buy.addEventListener('click', function(e){
-      e.preventDefault();
-      if (buy.classList.contains('disabled')) {
-        if (hint) hint.textContent = 'Choose a color and size before buying';
-        return;
-      }
-      if (!productId) {
-        if (hint) hint.textContent = 'Internal error: product not identified.';
-        return;
-      }
-      // "Buy" also counts as adding to the cart: the checkout that follows
-      // then includes this PLUS whatever was already in the cart.
-      var imgElBuy = card.querySelector('.gallery-slide.active, .gallery-slide, .art img');
-      anadirAlCarrito({
-        id: productId,
-        nombre: card.querySelector('h3').textContent.trim(),
-        color: selectedColor,
-        talla: selectedSize,
-        diseno: selectedDesign,
-        imagen: imgElBuy ? imgElBuy.src : null
-      });
-
-      buy.classList.add('disabled');
-      buy.textContent = 'Procesando...';
-      if (hint) hint.textContent = '';
-
-      iniciarCheckout(carrito, function(errMsg){
-        buy.classList.remove('disabled');
-        buy.textContent = buyLabelOriginal;
-        if (hint) hint.textContent = errMsg;
-      });
-    });
-
-    if (addCartBtn) {
-      addCartBtn.addEventListener('click', function(e){
-        e.preventDefault();
-        if (addCartBtn.classList.contains('disabled')) {
-          if (hint) hint.textContent = 'Choose a color, design and size before adding to cart';
-          return;
-        }
-        if (!productId) return;
-        var imgEl = card.querySelector('.gallery-slide.active, .gallery-slide, .art img');
-        anadirAlCarrito({
-          id: productId,
-          nombre: card.querySelector('h3').textContent.trim(),
-          color: selectedColor,
-          talla: selectedSize,
-          diseno: selectedDesign,
-          imagen: imgEl ? imgEl.src : null
-        });
-        abrirCarrito();
-        addCartBtn.textContent = 'Added ✓';
-        addCartBtn.classList.add('added');
-        setTimeout(function(){
-          addCartBtn.textContent = addCartLabelOriginal;
-          addCartBtn.classList.remove('added');
-        }, 1200);
-      });
-    }
-
-    checkReady();
+    if (swatches.length) swatches[0].classList.add('selected');
+    if (designs.length) designs[0].classList.add('selected');
     updateImagen();
   });
 
-  // ---- Carrito acumulado: varios productos, un solo pago ----
-  // El boton "Comprar" (arriba) sigue siendo compra directa de 1 articulo.
-  // Esto es aparte: "Add to cart" va guardando articulos en el
-  // navegador (localStorage) hasta que el cliente pulsa "Checkout",
-  // momento en el que se manda TODO junto al Worker en una sola sesion de Stripe
-  // (el Worker ya admite varios items en el array, no hizo falta tocarlo).
-  var CART_KEY = 'kokomo_cart_en';
-  var PRECIOS = { tshirt: 2200, hoodie: 4000, tote_us: 2500, mug: 1700, exclusive_edition: 4500 };
-  var MONEDA_SIMBOLO = '$';
-  var MONEDA_PREFIJO = true;
-
-  function formatearPrecio(centimos){
-    var valor = (centimos / 100).toFixed(2).replace(/\.00$/, '');
-    return MONEDA_PREFIJO ? (MONEDA_SIMBOLO + valor) : (valor + MONEDA_SIMBOLO);
-  }
-
-  function leerCarrito(){
-    try {
-      var raw = localStorage.getItem(CART_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch (e) { return []; }
-  }
-  function guardarCarrito(items){
-    try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch (e) {}
-  }
-
-  var carrito = leerCarrito();
-
-  function claveItem(id, color, talla, diseno){
-    return id + '|' + (color || '') + '|' + (talla || '') + '|' + (diseno || '');
-  }
-
-  function anadirAlCarrito(item){
-    var clave = claveItem(item.id, item.color, item.talla, item.diseno);
-    var existente = null;
-    for (var i = 0; i < carrito.length; i++) {
-      if (claveItem(carrito[i].id, carrito[i].color, carrito[i].talla, carrito[i].diseno) === clave) { existente = carrito[i]; break; }
-    }
-    if (existente) {
-      existente.cantidad += 1;
-    } else {
-      carrito.push({ id: item.id, nombre: item.nombre, color: item.color, talla: item.talla, diseno: item.diseno, cantidad: 1, imagen: item.imagen });
-    }
-    guardarCarrito(carrito);
-    renderCarrito();
-  }
-
-  function quitarDelCarrito(clave){
-    carrito = carrito.filter(function(i){ return claveItem(i.id, i.color, i.talla, i.diseno) !== clave; });
-    guardarCarrito(carrito);
-    renderCarrito();
-  }
-
-  function cambiarCantidad(clave, delta){
-    var item = null;
-    for (var i = 0; i < carrito.length; i++) {
-      if (claveItem(carrito[i].id, carrito[i].color, carrito[i].talla, carrito[i].diseno) === clave) { item = carrito[i]; break; }
-    }
-    if (!item) return;
-    item.cantidad += delta;
-    if (item.cantidad < 1) { quitarDelCarrito(clave); return; }
-    guardarCarrito(carrito);
-    renderCarrito();
-  }
-
-  var cartCountEl = document.getElementById('cartCount');
-  var cartItemsEl = document.getElementById('cartItems');
-  var cartTotalEl = document.getElementById('cartTotal');
-  var cartCheckoutBtn = document.getElementById('cartCheckout');
-  var cartCheckoutLabelOriginal = cartCheckoutBtn ? cartCheckoutBtn.textContent : '';
-  var cartErrorEl = document.getElementById('cartError');
-  var cartDrawerEl = document.getElementById('cartDrawer');
-  var cartOverlayEl = document.getElementById('cartOverlay');
-
-  function renderCarrito(){
-    var totalArticulos = carrito.reduce(function(sum, i){ return sum + i.cantidad; }, 0);
-    if (cartCountEl) {
-      cartCountEl.textContent = totalArticulos;
-      cartCountEl.classList.toggle('zero', totalArticulos === 0);
-    }
-    if (!cartItemsEl) return;
-    cartItemsEl.innerHTML = '';
-    if (carrito.length === 0) {
-      cartItemsEl.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
-    } else {
-      carrito.forEach(function(item){
-        var clave = claveItem(item.id, item.color, item.talla, item.diseno);
-        var precioUnit = PRECIOS[item.id] || 0;
-        var disenoLabel = item.diseno ? (item.diseno.charAt(0).toUpperCase() + item.diseno.slice(1)) : null;
-        var variante = [item.color, disenoLabel, item.talla].filter(Boolean).join(' \u00b7 ');
-        var row = document.createElement('div');
-        row.className = 'cart-item';
-        row.innerHTML =
-          (item.imagen ? '<img src="' + item.imagen + '" alt="">' : '') +
-          '<div class="cart-item-info">' +
-            '<div class="name"></div>' +
-            (variante ? '<div class="variant"></div>' : '') +
-            '<div class="qty-row">' +
-              '<button type="button" data-action="menos">\u2212</button>' +
-              '<span></span>' +
-              '<button type="button" data-action="mas">+</button>' +
-            '</div>' +
-          '</div>' +
-          '<div>' +
-            '<div class="cart-item-price"></div>' +
-            '<button type="button" class="cart-item-remove">Remove</button>' +
-          '</div>';
-        row.querySelector('.name').textContent = item.nombre;
-        if (variante) row.querySelector('.variant').textContent = variante;
-        row.querySelector('.qty-row span').textContent = item.cantidad;
-        row.querySelector('.cart-item-price').textContent = formatearPrecio(precioUnit * item.cantidad);
-        row.querySelector('[data-action="menos"]').addEventListener('click', function(){ cambiarCantidad(clave, -1); });
-        row.querySelector('[data-action="mas"]').addEventListener('click', function(){ cambiarCantidad(clave, 1); });
-        row.querySelector('.cart-item-remove').addEventListener('click', function(){ quitarDelCarrito(clave); });
-        cartItemsEl.appendChild(row);
-      });
-    }
-    var total = carrito.reduce(function(sum, i){ return sum + (PRECIOS[i.id] || 0) * i.cantidad; }, 0);
-    if (cartTotalEl) cartTotalEl.textContent = formatearPrecio(total);
-    if (cartCheckoutBtn) cartCheckoutBtn.disabled = carrito.length === 0;
-    if (cartErrorEl) cartErrorEl.textContent = '';
-  }
-
-  function abrirCarrito(){
-    if (cartDrawerEl) cartDrawerEl.classList.add('open');
-    if (cartOverlayEl) cartOverlayEl.classList.add('open');
-  }
-  function cerrarCarrito(){
-    if (cartDrawerEl) cartDrawerEl.classList.remove('open');
-    if (cartOverlayEl) cartOverlayEl.classList.remove('open');
-  }
-
-  var cartToggleBtn = document.getElementById('cartToggle');
-  if (cartToggleBtn) cartToggleBtn.addEventListener('click', function(e){ e.preventDefault(); abrirCarrito(); });
-  var cartCloseBtn = document.getElementById('cartClose');
-  if (cartCloseBtn) cartCloseBtn.addEventListener('click', cerrarCarrito);
-  if (cartOverlayEl) cartOverlayEl.addEventListener('click', cerrarCarrito);
-
-  if (cartCheckoutBtn) {
-    cartCheckoutBtn.addEventListener('click', function(){
-      if (carrito.length === 0) return;
-      cartCheckoutBtn.disabled = true;
-      cartCheckoutBtn.textContent = 'Processing...';
-      if (cartErrorEl) cartErrorEl.textContent = '';
-      iniciarCheckout(carrito, function(errMsg){
-        cartCheckoutBtn.disabled = false;
-        cartCheckoutBtn.textContent = cartCheckoutLabelOriginal;
-        if (cartErrorEl) cartErrorEl.textContent = errMsg;
-      });
+  // Galeria fija de la edicion mensual (sin selectores: el diseno del mes
+  // se anuncia en Instagram).
+  document.querySelectorAll('[data-fixed-gallery]').forEach(function(artEl){
+    var gallery = setupGallery(artEl);
+    var base = artEl.getAttribute('data-fixed-gallery');
+    loadGallerySlides(base, ANGLE_SUFFIXES).then(function(urls){
+      if (urls.length) gallery.setSlides(urls, artEl.getAttribute('data-alt') || '', 'cover');
     });
-  }
-
-  renderCarrito();
-
+  });
 })();
 </script>
 </body>
 </html>
+
